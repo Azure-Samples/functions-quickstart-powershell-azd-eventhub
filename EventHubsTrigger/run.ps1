@@ -1,6 +1,6 @@
 param($InputEvents, $TriggerMetadata)
 
-Write-Host "Event hub function processing $($InputEvents.Count) message(s)"
+Write-Host "🔄 Event hub function processing $($InputEvents.Count) message(s)"
 
 $processedMessages = @()
 
@@ -12,7 +12,7 @@ foreach ($message in $InputEvents) {
             $eventData = @{ message = $message }
         }
 
-        Write-Host "Processing event: $($eventData | ConvertTo-Json -Compress)"
+        Write-Host "📨 Processing event: $($eventData | ConvertTo-Json -Compress)"
 
         # Create processed message with additional metadata
         $processedMessage = @{
@@ -22,15 +22,15 @@ foreach ($message in $InputEvents) {
         }
 
         $processedMessages += $processedMessage
-        Write-Host "Message processed: $($processedMessage | ConvertTo-Json -Compress)"
+        Write-Host "✨ Message processed: $($processedMessage | ConvertTo-Json -Compress)"
     }
     catch {
-        Write-Error "Error processing message: $_"
+        Write-Error "❌ Error processing message: $_"
     }
 }
 
 # Send processed messages to output Event Hub
 if ($processedMessages.Count -gt 0) {
     Push-OutputBinding -Name OutputEvents -Value ($processedMessages | ConvertTo-Json -Compress)
-    Write-Host "Sent $($processedMessages.Count) message(s) to output Event Hub"
+    Write-Host "📤 Sent $($processedMessages.Count) message(s) to output Event Hub"
 }
