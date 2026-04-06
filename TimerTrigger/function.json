@@ -1,0 +1,17 @@
+{
+  "bindings": [
+    {
+      "name": "Timer",
+      "type": "timerTrigger",
+      "direction": "in",
+      "schedule": "0 */1 * * * *"
+    },
+    {
+      "type": "eventHub",
+      "name": "OutputEvents",
+      "direction": "out",
+      "eventHubName": "%INPUT_EVENTHUB_NAME%",
+      "connection": "EventHubConnection"
+    }
+  ]
+}

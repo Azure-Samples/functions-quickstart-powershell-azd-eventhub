@@ -1,0 +1,6 @@
+{
+  "name": "eventhubs-powershell",
+  "version": "1.0.0",
+  "description": "Azure Functions PowerShell project with Event Hubs trigger and output binding - package.json exists only for azd compatibility",
+  "private": true
+}

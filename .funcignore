@@ -1,0 +1,14 @@
+*.ps1.map
+.git*
+.vscode
+local.settings.json
+test
+getting_started.md
+node_modules
+package.json
+package-lock.json
+.js-source
+dist
+azure.yaml
+infra
+README.md

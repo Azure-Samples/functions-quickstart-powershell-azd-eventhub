@@ -1,0 +1,21 @@
+{
+  "bindings": [
+    {
+      "type": "eventHubTrigger",
+      "name": "InputEvents",
+      "direction": "in",
+      "eventHubName": "%INPUT_EVENTHUB_NAME%",
+      "connection": "EventHubConnection",
+      "cardinality": "many",
+      "consumerGroup": "$Default",
+      "dataType": "string"
+    },
+    {
+      "type": "eventHub",
+      "name": "OutputEvents",
+      "direction": "out",
+      "eventHubName": "%OUTPUT_EVENTHUB_NAME%",
+      "connection": "EventHubConnection"
+    }
+  ]
+}
