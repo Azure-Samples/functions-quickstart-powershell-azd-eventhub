@@ -25,6 +25,9 @@ appsettings.json
 local.settings.json
 
 node_modules
+package-lock.json
+
+.azure/
 
 # Local python packages
 .python_packages/
