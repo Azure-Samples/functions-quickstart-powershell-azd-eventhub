@@ -197,3 +197,19 @@ module apiRoleAssignments './app/rbac.bicep' = {
     enableTable: storageEndpointConfig.enableTable
   }
 }
+
+// App outputs
+output APPLICATIONINSIGHTS_CONNECTION_STRING string = monitoring.outputs.connectionString
+output APPLICATIONINSIGHTS_NAME string = monitoring.outputs.name
+output AZURE_LOCATION string = location
+output AZURE_TENANT_ID string = tenant().tenantId
+output AZURE_CLIENT_ID string = apiUserAssignedIdentity.outputs.clientId
+output SERVICE_API_IDENTITY_PRINCIPAL_ID string = apiUserAssignedIdentity.outputs.principalId
+output SERVICE_API_NAME string = api.outputs.SERVICE_API_NAME
+output SERVICE_API_URI string = 'https://${api.outputs.SERVICE_API_NAME}.azurewebsites.net'
+output RESOURCE_GROUP string = rg.name
+
+// EventHubs outputs for local development
+output EVENTHUBS_CONNECTION__fullyQualifiedNamespace string = '${eventHubs.outputs.eventHubNamespaceName}.servicebus.windows.net'
+output INPUT_EVENTHUB_NAME string = 'input-events'
+output OUTPUT_EVENTHUB_NAME string = 'output-events'
